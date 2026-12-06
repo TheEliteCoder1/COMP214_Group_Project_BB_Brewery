@@ -1,0 +1,5 @@
+{% macro table(cols, rows) %}
+{% if rows %}<table><thead><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in rows %}<tr>{% for v in r %}<td>{{ v if v is not none else '' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+{% else %}<p class="muted">No rows.</p>{% endif %}
+{% endmacro %}

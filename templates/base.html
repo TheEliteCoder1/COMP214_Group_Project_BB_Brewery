@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Brewbean's{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<nav>
+  <a class="brand" href="{{ url_for('home') }}">Brewbean's</a>
+  {% if session.user %}
+  <a href="{{ url_for('product_page') }}">Products</a>
+  <a href="{{ url_for('change_description') }}">Description</a>
+  <a href="{{ url_for('add_product') }}">Add</a>
+  <a href="{{ url_for('search_product') }}">Search</a>
+  <a href="{{ url_for('tax') }}">Tax</a>
+  <a href="{{ url_for('ship_order') }}">Ship</a>
+  <a href="{{ url_for('basket_add') }}">Basket</a>
+  <a href="{{ url_for('report_stock') }}">Stock</a>
+  <a href="{{ url_for('report_spending') }}">Spending</a>
+  <span class="spacer"></span><span>{{ session.user }}</span>
+  <a href="{{ url_for('logout') }}">Log out</a>
+  {% endif %}
+</nav>
+<main>
+  {% for cat, m in get_flashed_messages(with_categories=true) %}<p class="flash {{ cat }}">{{ m }}</p>{% endfor %}
+  {% block body %}{% endblock %}
+</main></body></html>

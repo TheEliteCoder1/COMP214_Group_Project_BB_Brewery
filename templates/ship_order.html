@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Ship an order</h1>
+<form method="post">
+  <label>Basket ID <input name="basketid" type="number" min="1" required></label>
+  <label>Ship date <input name="shipdate" type="date" required></label>
+  <label>Shipper <input name="shipper" required></label>
+  <label>Tracking number <input name="shipnum" required></label>
+  <button>Save</button>
+</form>{% endblock %}

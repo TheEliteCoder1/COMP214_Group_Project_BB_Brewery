@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_table.html" import table %}{% block body %}
+<h1>Search products</h1>
+<form method="get"><label>Name <input name="name" value="{{ term }}"></label><button>Search</button></form>
+{% if term %}{{ table(cols, rows) }}{% endif %}{% endblock %}

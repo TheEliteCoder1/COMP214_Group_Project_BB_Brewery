@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Change product description</h1>
+<form method="post">
+  <label>Product <select name="idproduct">{% for id, name in products %}<option value="{{ id }}">{{ name }}</option>{% endfor %}</select></label>
+  <label>New description <textarea name="description" required></textarea></label>
+  <button>Update</button>
+</form>{% endblock %}
