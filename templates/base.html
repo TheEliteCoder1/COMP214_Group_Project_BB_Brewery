@@ -1,26 +1,135 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Brewbean's{% endblock %}</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head><body>
-<nav>
-  <a class="brand" href="{{ url_for('home') }}">Brewbean's</a>
-  {% if session.user %}
-  <a href="{{ url_for('product_page') }}">Products</a>
-  <a href="{{ url_for('change_description') }}">Description</a>
-  <a href="{{ url_for('add_product') }}">Add</a>
-  <a href="{{ url_for('search_product') }}">Search</a>
-  <a href="{{ url_for('tax') }}">Tax</a>
-  <a href="{{ url_for('ship_order') }}">Ship</a>
-  <a href="{{ url_for('basket_add') }}">Basket</a>
-  <a href="{{ url_for('report_stock') }}">Stock</a>
-  <a href="{{ url_for('report_spending') }}">Spending</a>
-  <span class="spacer"></span><span>{{ session.user }}</span>
-  <a href="{{ url_for('logout') }}">Log out</a>
-  {% endif %}
-</nav>
-<main>
-  {% for cat, m in get_flashed_messages(with_categories=true) %}<p class="flash {{ cat }}">{{ m }}</p>{% endfor %}
-  {% block body %}{% endblock %}
-</main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Brewbean's Coffee Shop{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shop-shell">
+    <!-- Top Brand Header -->
+    <header class="shop-header">
+      <a class="brand-lockup" href="{{ url_for('home') }}">
+        <div class="cup-emblem" aria-hidden="true">
+          <svg width="42" height="36" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 14C22 10 26 7 24 3" stroke="#F5B971" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 13C30 9 34 6 32 2" stroke="#F5B971" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M40 14C38 10 42 7 40 3" stroke="#F5B971" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="32" cy="44" rx="18" ry="4" fill="#DECAB6"/>
+            <path d="M17 21H45L42 38C41.5 41 37 42 31 42C25 42 20.5 41 20 38L17 21Z" fill="#FFFAF3"/>
+            <path d="M44 24H48C50.5 24 52 26 52 28.5C52 31 50.5 33 48 33H43" stroke="#FFFAF3" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="shop-title">Brewbean's Coffee Shop</h1>
+          <p class="shop-tagline">Small-Batch Roasts &amp; Brewing Equipment</p>
+        </div>
+      </a>
+
+      <div class="account-pill">
+        {% if session.user %}
+          <div>Signed in as <strong>{{ session.user }}</strong></div>
+          <a href="{{ url_for('logout') }}">Log out</a>
+        {% else %}
+          <div>Status: <strong>Guest (Unregistered)</strong></div>
+          <a href="{{ url_for('login') }}">Sign in</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Navigation -->
+      <aside class="sidebar">
+        {% if session.user %}
+          {% set ep = request.endpoint %}
+          {% macro bean(active) -%}
+            <svg class="bean-icon" viewBox="0 0 28 20">
+              <ellipse cx="14" cy="10" rx="12" ry="8" fill="{{ '#c87d32' if active else '#8b6248' }}"/>
+              <path d="M3 9C10 12 18 8 25 11" stroke="{{ '#2c1a12' if active else '#fffaf3' }}" stroke-width="1.4" fill="none"/>
+            </svg>
+          {%- endmacro %}
+
+          <p class="nav-group-label">Shop &amp; Orders</p>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="{{ url_for('product_page') }}" class="nav-link {{ 'active' if ep == 'product_page' }}">
+                {{ bean(ep == 'product_page') }}<span>Products</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ url_for('basket_add') }}" class="nav-link {{ 'active' if ep == 'basket_add' }}">
+                {{ bean(ep == 'basket_add') }}<span>Basket</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ url_for('tax') }}" class="nav-link {{ 'active' if ep == 'tax' }}">
+                {{ bean(ep == 'tax') }}<span>Tax Calculator</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ url_for('search_product') }}" class="nav-link {{ 'active' if ep == 'search_product' }}">
+                {{ bean(ep == 'search_product') }}<span>Search</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ url_for('ship_order') }}" class="nav-link {{ 'active' if ep == 'ship_order' }}">
+                {{ bean(ep == 'ship_order') }}<span>Ship Order</span>
+              </a>
+            </li>
+          </ul>
+
+          <p class="nav-group-label">Catalog &amp; Reports</p>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="{{ url_for('change_description') }}" class="nav-link {{ 'active' if ep == 'change_description' }}">
+                {{ bean(ep == 'change_description') }}<span>Edit Description</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ url_for('add_product') }}" class="nav-link {{ 'active' if ep == 'add_product' }}">
+                {{ bean(ep == 'add_product') }}<span>Add Product</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ url_for('report_stock') }}" class="nav-link {{ 'active' if ep == 'report_stock' }}">
+                {{ bean(ep == 'report_stock') }}<span>Stock Report</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ url_for('report_spending') }}" class="nav-link {{ 'active' if ep == 'report_spending' }}">
+                {{ bean(ep == 'report_spending') }}<span>Spending Report</span>
+              </a>
+            </li>
+          </ul>
+        {% else %}
+          <p class="nav-group-label">Account</p>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="{{ url_for('login') }}" class="nav-link {{ 'active' if request.endpoint == 'login' }}">
+                <svg class="bean-icon" viewBox="0 0 28 20"><ellipse cx="14" cy="10" rx="12" ry="8" fill="#c87d32"/><path d="M3 9C10 12 18 8 25 11" stroke="#2c1a12" stroke-width="1.5" fill="none"/></svg>
+                <span>Log In</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ url_for('register') }}" class="nav-link {{ 'active' if request.endpoint == 'register' }}">
+                <svg class="bean-icon" viewBox="0 0 28 20"><ellipse cx="14" cy="10" rx="12" ry="8" fill="#8b6248"/><path d="M3 9C10 12 18 8 25 11" stroke="#fffaf3" stroke-width="1.4" fill="none"/></svg>
+                <span>Create Account</span>
+              </a>
+            </li>
+          </ul>
+        {% endif %}
+      </aside>
+
+      <!-- Main View Panel -->
+      <main class="main-content">
+        {% for cat, m in get_flashed_messages(with_categories=true) %}
+          <p class="flash {{ cat }}">{{ m }}</p>
+        {% endfor %}
+
+        {% block body %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>

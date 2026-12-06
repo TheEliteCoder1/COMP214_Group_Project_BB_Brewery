@@ -1,1 +1,47 @@
-{% extends "base.html" %}{% block body %}<h1>Welcome, {{ session.user }}</h1><p>Pick a screen from the menu.</p>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Home — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Welcome, {{ session.user }}</h1>
+</div>
+<p class="page-subtitle">Select a storefront screen or report from the navigation menu or quick cards below.</p>
+
+<div class="dashboard-grid">
+  <a class="dash-card" href="{{ url_for('product_page') }}">
+    <strong>Products &amp; Sales</strong>
+    <span>Browse items with active sale pricing and current promotions.</span>
+  </a>
+  <a class="dash-card" href="{{ url_for('basket_add') }}">
+    <strong>Shopping Basket</strong>
+    <span>Add items to a basket and view current line items.</span>
+  </a>
+  <a class="dash-card" href="{{ url_for('tax') }}">
+    <strong>Tax Calculator</strong>
+    <span>Calculate order tax based on your shipping state.</span>
+  </a>
+  <a class="dash-card" href="{{ url_for('search_product') }}">
+    <strong>Search Products</strong>
+    <span>Find catalog items by product name or keyword.</span>
+  </a>
+  <a class="dash-card" href="{{ url_for('ship_order') }}">
+    <strong>Ship an Order</strong>
+    <span>Record shipping carrier details and tracking numbers.</span>
+  </a>
+  <a class="dash-card" href="{{ url_for('change_description') }}">
+    <strong>Edit Description</strong>
+    <span>Update existing product descriptions in the catalog.</span>
+  </a>
+  <a class="dash-card" href="{{ url_for('add_product') }}">
+    <strong>Add Product</strong>
+    <span>Add new coffees or brewing equipment to the catalog.</span>
+  </a>
+  <a class="dash-card" href="{{ url_for('report_stock') }}">
+    <strong>Stock Report</strong>
+    <span>Verify inventory levels for items in a basket.</span>
+  </a>
+  <a class="dash-card" href="{{ url_for('report_spending') }}">
+    <strong>Spending Report</strong>
+    <span>View total purchase history across shoppers.</span>
+  </a>
+</div>
+{% endblock %}

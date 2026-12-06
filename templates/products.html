@@ -1,1 +1,12 @@
-{% extends "base.html" %}{% from "_table.html" import table %}{% block body %}<h1>Products</h1>{{ table(cols, rows) }}{% endblock %}
+{% extends "base.html" %}
+{% from "_table.html" import table %}
+{% block title %}Products — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Products &amp; Active Promotions</h1>
+  <a href="{{ url_for('basket_add') }}" class="btn btn-secondary">Add to Basket</a>
+</div>
+<p class="page-subtitle">Browse current catalog pricing and active promotional deals.</p>
+
+{{ table(cols, rows) }}
+{% endblock %}

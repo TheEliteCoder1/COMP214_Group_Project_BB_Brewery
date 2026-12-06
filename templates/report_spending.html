@@ -1,8 +1,25 @@
-{% extends "base.html" %}{% from "_table.html" import table %}{% block body %}
-<h1>Shopper spending</h1>
-<form method="post">
-  <label>Shopper ID (blank = all) <input name="idshopper" list="ids"></label>
-  <datalist id="ids">{% for (s,) in shoppers %}<option value="{{ s }}">{% endfor %}</datalist>
-  <button>List</button>
+{% extends "base.html" %}
+{% from "_table.html" import table %}
+{% block title %}Shopper Spending Report — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Shopper Spending</h1>
+</div>
+
+<form method="post" class="form-card inline-form">
+  <div class="form-row">
+    <label for="idshopper">Shopper ID (blank = all)</label>
+    <input id="idshopper" name="idshopper" type="text" list="ids" placeholder="Leave blank for all shoppers">
+    <datalist id="ids">
+      {% for (s,) in shoppers %}
+        <option value="{{ s }}">
+      {% endfor %}
+    </datalist>
+  </div>
+  <button type="submit">List</button>
 </form>
-{% if rows %}{{ table(cols, rows) }}{% endif %}{% endblock %}
+
+{% if rows %}
+  {{ table(cols, rows) }}
+{% endif %}
+{% endblock %}

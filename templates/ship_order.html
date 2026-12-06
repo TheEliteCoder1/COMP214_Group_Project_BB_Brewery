@@ -1,9 +1,28 @@
-{% extends "base.html" %}{% block body %}
-<h1>Ship an order</h1>
-<form method="post">
-  <label>Basket ID <input name="basketid" type="number" min="1" required></label>
-  <label>Ship date <input name="shipdate" type="date" required></label>
-  <label>Shipper <input name="shipper" required></label>
-  <label>Tracking number <input name="shipnum" required></label>
-  <button>Save</button>
-</form>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Ship Order — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Ship an Order</h1>
+</div>
+<p class="page-subtitle">Record shipment details to set basket status to Stage 3 (Shipped).</p>
+
+<form method="post" class="form-card">
+  <div class="form-row">
+    <label for="basketid">Basket ID</label>
+    <input id="basketid" name="basketid" type="number" min="1" required>
+  </div>
+  <div class="form-row">
+    <label for="shipdate">Ship date</label>
+    <input id="shipdate" name="shipdate" type="date" required>
+  </div>
+  <div class="form-row">
+    <label for="shipper">Shipper</label>
+    <input id="shipper" name="shipper" type="text" placeholder="e.g., UPS" required>
+  </div>
+  <div class="form-row">
+    <label for="shipnum">Tracking number</label>
+    <input id="shipnum" name="shipnum" type="text" required>
+  </div>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

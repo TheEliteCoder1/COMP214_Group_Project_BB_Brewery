@@ -1,4 +1,21 @@
-{% extends "base.html" %}{% from "_table.html" import table %}{% block body %}
-<h1>Search products</h1>
-<form method="get"><label>Name <input name="name" value="{{ term }}"></label><button>Search</button></form>
-{% if term %}{{ table(cols, rows) }}{% endif %}{% endblock %}
+{% extends "base.html" %}
+{% from "_table.html" import table %}
+{% block title %}Search Products — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Search Products</h1>
+</div>
+
+<form method="get" class="form-card inline-form">
+  <div class="form-row">
+    <label for="name">Product Name</label>
+    <input id="name" name="name" type="text" value="{{ term }}" placeholder="e.g., roast">
+  </div>
+  <button type="submit">Search</button>
+</form>
+
+{% if term %}
+  <h2>Results for "{{ term }}"</h2>
+  {{ table(cols, rows) }}
+{% endif %}
+{% endblock %}

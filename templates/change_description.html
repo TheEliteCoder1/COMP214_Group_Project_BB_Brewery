@@ -1,7 +1,24 @@
-{% extends "base.html" %}{% block body %}
-<h1>Change product description</h1>
-<form method="post">
-  <label>Product <select name="idproduct">{% for id, name in products %}<option value="{{ id }}">{{ name }}</option>{% endfor %}</select></label>
-  <label>New description <textarea name="description" required></textarea></label>
-  <button>Update</button>
-</form>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Change Description — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Change Product Description</h1>
+</div>
+<p class="page-subtitle">Select a product and enter its updated catalog description.</p>
+
+<form method="post" class="form-card">
+  <div class="form-row">
+    <label for="idproduct">Product</label>
+    <select id="idproduct" name="idproduct">
+      {% for id, name in products %}
+        <option value="{{ id }}">{{ name }} (ID: {{ id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="description">New description</label>
+    <textarea id="description" name="description" required></textarea>
+  </div>
+  <button type="submit">Update</button>
+</form>
+{% endblock %}

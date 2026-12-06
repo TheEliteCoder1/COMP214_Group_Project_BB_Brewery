@@ -1,5 +1,41 @@
 {% macro table(cols, rows) %}
-{% if rows %}<table><thead><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
-<tbody>{% for r in rows %}<tr>{% for v in r %}<td>{{ v if v is not none else '' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
-{% else %}<p class="muted">No rows.</p>{% endif %}
+{% if rows %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        {% for c in cols %}
+          <th>{{ c.replace('_', ' ') }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          {% for v in r %}
+            {% set col = cols[loop.index0] %}
+            <td>
+              {% if v is none %}
+                
+              {% elif v == 'ON SALE!' %}
+                <span class="badge-sale">{{ v }}</span>
+              {% elif v == 'Great Deal!' or v == 'In stock' %}
+                <span class="badge-deal">{{ v }}</span>
+              {% elif v == 'Short' %}
+                <span class="badge-short">{{ v }}</span>
+              {% elif col in ('price', 'current_price', 'total_purchases') and v is number %}
+                ${{ '%.2f'|format(v) }}
+              {% else %}
+                {{ v }}
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="muted">No rows.</p>
+{% endif %}
 {% endmacro %}
