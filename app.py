@@ -22,6 +22,8 @@ def login_required(view):
     return wrapper
 
 
+
+
 def products_dropdown():
     return db.query("SELECT idproduct, productname FROM bb_product ORDER BY productname")[1]
 
@@ -44,6 +46,33 @@ def login():
             return redirect(request.args.get("next") or url_for("home"))
         flash("Invalid username or password", "error")
     return render_template("login.html")
+
+# ---------- register ----------
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        f = request.form
+        if f["password"] != f["confirm"]:
+            flash("Passwords do not match", "error")
+            return render_template("register.html", form=f)
+        limits = {"firstname": 15, "lastname": 20, "email": 25, "username": 8, "password": 8}
+        too_long = [k for k, n in limits.items() if len(f[k].strip()) > n]
+        if too_long:
+            flash("Too long: " + ", ".join(too_long), "error")
+            return render_template("register.html", form=f)
+        if len(f["password"]) < 4:
+            flash("Password must be 4 to 8 characters", "error")
+            return render_template("register.html", form=f)
+        try:
+            db.call_proc("shopper_add_sp", [
+                f["firstname"].strip(), f["lastname"].strip(),
+                f["email"].strip(), f["username"].strip(), f["password"]])
+        except oracledb.DatabaseError as e:
+            flash(db.clean_error(e), "error")
+            return render_template("register.html", form=f)
+        flash("Account created. Please log in.", "ok")
+        return redirect(url_for("login"))
+    return render_template("register.html", form={})
 
 
 @app.route("/logout")
@@ -143,20 +172,34 @@ def ship_order():
 def basket_add():
     if request.method == "POST":
         f = request.form
+        bid = f.get("idbasket")
         try:
             qty = int(f["quantity"])
             if not 1 <= qty <= 99:          # QUANTITY is NUMBER(2)
                 raise ValueError
             db.call_proc("basket_add_sp", [
-                int(f["idproduct"]), int(f["idbasket"]), float(f["price"]),
+                int(f["idproduct"]), int(bid), float(f["price"]),
                 qty, int(f["size"]), int(f["form"])])
             flash("Item added to basket", "ok")
         except oracledb.DatabaseError as e:
             flash(db.clean_error(e), "error")
         except ValueError:
             flash("Quantity must be a whole number from 1 to 99", "error")
-        return redirect(url_for("basket_add"))
-    return render_template("basket_add.html", products=products_dropdown())
+        return redirect(url_for("basket_add", basket=bid))
+
+    baskets = db.query("SELECT idbasket FROM bb_basket ORDER BY idbasket")[1]
+    selected = request.args.get("basket", type=int)
+    cols, rows = [], []
+    if selected is not None:
+        cols, rows = db.query("""
+            SELECT bi.idbasketitem, p.productname, bi.price, bi.quantity,
+                   bi.option1 AS item_size, bi.option2 AS item_form
+              FROM bb_basketitem bi
+              JOIN bb_product p ON p.idproduct = bi.idproduct
+             WHERE bi.idbasket = :b
+             ORDER BY bi.idbasketitem""", b=selected)
+    return render_template("basket_add.html", products=products_dropdown(),
+                           baskets=baskets, selected=selected, cols=cols, rows=rows)
 
 
 # ---------- Task 6: sale products ----------

@@ -73,9 +73,10 @@ def call_func(name, return_type, args=()):
 
 
 def clean_error(exc):
-    """'ORA-20001: Product ID 99 not found\\nORA-06512: ...' -> 'Product ID 99 not found'"""
     msg = str(exc.args[0].message) if exc.args and hasattr(exc.args[0], "message") else str(exc)
+    if "ORA-02291" in msg:
+        return "That basket or product doesn't exist."
     first = msg.splitlines()[0]
     if first.startswith("ORA-2") and ": " in first:   # ORA-20xxx user errors
         return first.split(": ", 1)[1]
-    return first
+    return msg   # show everything for compile/other errors

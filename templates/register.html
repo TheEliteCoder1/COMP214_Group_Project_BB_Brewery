@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>Create an account</h1>
+<form method="post">
+  <label>First name <input name="firstname" maxlength="15" value="{{ form.get('firstname', '') }}" required></label>
+  <label>Last name <input name="lastname" maxlength="20" value="{{ form.get('lastname', '') }}" required></label>
+  <label>Email <input name="email" type="email" maxlength="25" value="{{ form.get('email', '') }}" required></label>
+  <label>Username (max 8) <input name="username" maxlength="8" value="{{ form.get('username', '') }}" required></label>
+  <label>Password (4–8 characters) <input name="password" type="password" minlength="4" maxlength="8" required></label>
+  <label>Confirm password <input name="confirm" type="password" maxlength="8" required></label>
+  <button>Register</button>
+</form>
+<p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

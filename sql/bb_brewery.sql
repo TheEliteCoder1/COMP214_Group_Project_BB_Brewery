@@ -483,3 +483,34 @@ EXECUTE shopper_spend_sp('abc', :rc2);   -- expect ORA-20020
 -- Note for front end: to fill a shopper drop-down, use
 SELECT idshopper FROM bb_shopper ORDER BY idshopper;
 -- Send the chosen ID (or an empty value for all shoppers) to SHOPPER_SPEND_SP.
+
+-- ---------------------------------------------------------------------
+-- REGISTER: add a new shopper
+-- Error code: -20030 (username already taken)
+-- ---------------------------------------------------------------------
+CREATE OR REPLACE PROCEDURE shopper_add_sp
+  (p_first IN bb_shopper.firstname%TYPE,
+   p_last  IN bb_shopper.lastname%TYPE,
+   p_email IN bb_shopper.email%TYPE,
+   p_user  IN bb_shopper.username%TYPE,
+   p_pass  IN bb_shopper.password%TYPE)
+IS
+  lv_count NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO lv_count
+    FROM bb_shopper
+   WHERE UPPER(username) = UPPER(p_user);
+
+  IF lv_count > 0 THEN
+    RAISE_APPLICATION_ERROR(-20030, 'Username ' || p_user || ' is already taken');
+  END IF;
+
+  INSERT INTO bb_shopper
+    (idshopper, firstname, lastname, email, username, password, dtentered)
+  VALUES
+    (bb_shopper_seq.NEXTVAL, p_first, p_last, p_email, p_user, p_pass, SYSDATE);
+
+  COMMIT;
+END shopper_add_sp;
+/
+
