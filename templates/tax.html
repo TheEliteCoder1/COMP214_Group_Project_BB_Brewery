@@ -1,8 +1,27 @@
-{% extends "base.html" %}{% block body %}
-<h1>Calculate tax</h1>
-<form method="post">
-  <label>State <select name="state">{% for s, r in states %}<option>{{ s }}</option>{% endfor %}</select></label>
-  <label>Subtotal <input name="subtotal" type="number" step="0.01" min="0" required></label>
-  <button>Calculate</button>
+{% extends "base.html" %}
+{% block title %}Calculate Tax — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Calculate Order Tax</h1>
+</div>
+
+<form method="post" class="form-card">
+  <div class="form-row">
+    <label for="state">State</label>
+    <select id="state" name="state">
+      {% for s, r in states %}
+        <option value="{{ s }}">{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="subtotal">Subtotal ($)</label>
+    <input id="subtotal" name="subtotal" type="number" step="0.01" min="0" required>
+  </div>
+  <button type="submit">Calculate</button>
 </form>
-{% if tax_amt is not none %}<p class="result">Tax amount: ${{ '%.2f'|format(tax_amt) }}</p>{% endif %}{% endblock %}
+
+{% if tax_amt is not none %}
+  <div class="result-box">Tax amount: ${{ '%.2f'|format(tax_amt) }}</div>
+{% endif %}
+{% endblock %}

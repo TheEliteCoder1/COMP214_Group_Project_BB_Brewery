@@ -1,7 +1,25 @@
-{% extends "base.html" %}{% from "_table.html" import table %}{% block body %}
-<h1>Basket stock check</h1>
-<form method="post">
-  <label>Basket <select name="idbasket">{% for (b,) in baskets %}<option>{{ b }}</option>{% endfor %}</select></label>
-  <button>Check</button>
+{% extends "base.html" %}
+{% from "_table.html" import table %}
+{% block title %}Stock Check Report — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Basket Stock Check</h1>
+</div>
+
+<form method="post" class="form-card inline-form">
+  <div class="form-row">
+    <label for="idbasket">Basket</label>
+    <select id="idbasket" name="idbasket">
+      {% for (b,) in baskets %}
+        <option value="{{ b }}">{{ b }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit">Check</button>
 </form>
-{% if msg %}<p class="result">{{ msg }}</p>{{ table(detail[0], detail[1]) }}{% endif %}{% endblock %}
+
+{% if msg %}
+  <div class="result-box">{{ msg }}</div>
+  {{ table(detail[0], detail[1]) }}
+{% endif %}
+{% endblock %}

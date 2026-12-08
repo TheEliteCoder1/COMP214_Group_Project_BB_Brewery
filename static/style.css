@@ -1,14 +1,496 @@
-:root{--bg:#fff;--fg:#222;--accent:#6f4e37;--line:#ddd;--ok:#e7f5e9;--err:#fdeaea}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1a19;--fg:#eee;--accent:#c89b7b;--line:#444;--ok:#1f3322;--err:#3a1f1f}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-nav{display:flex;flex-wrap:wrap;gap:1rem;padding:.75rem 1.5rem;border-bottom:1px solid var(--line);align-items:center}
-nav a{color:var(--accent);text-decoration:none}.brand{font-weight:700}.spacer{flex:1}
-main{max-width:900px;margin:1.5rem auto;padding:0 1rem}
-form{display:grid;gap:.75rem;max-width:420px}label{display:grid;gap:.25rem}
-input,select,textarea,button{font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
-button{background:var(--accent);color:#fff;border:0;cursor:pointer}
-.check{display:flex;gap:.5rem;align-items:center}
-table{border-collapse:collapse;width:100%;margin-top:1rem;display:block;overflow-x:auto}
-th,td{border-bottom:1px solid var(--line);padding:.4rem .6rem;text-align:left}
-.flash{padding:.6rem 1rem;border-radius:6px}.ok{background:var(--ok)}.error{background:var(--err)}
-.result{font-weight:700;font-size:1.1rem}.muted{opacity:.6}
+/* ==========================================================================
+   Brewbean's Coffee Shop — Warm Coffeehouse Theme (Flask / Jinja2)
+   ========================================================================== */
+:root {
+  --espresso-dark: #2c1a12;
+  --roast-brown: #4a2e20;
+  --coffee-mid: #6f4733;
+  --caramel-accent: #c87d32;
+  --caramel-hover: #ad6823;
+  --cream-bg: #f6f1ea;
+  --card-bg: #fffdf9;
+  --sidebar-bg: #efe6da;
+  --border-warm: #d8c8b6;
+  --text-dark: #241710;
+  --text-muted: #6b5649;
+  --sale-red: #b53324;
+  --deal-green: #2f6f3e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px 16px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-dark);
+  background-color: var(--cream-bg);
+}
+
+/* Main Frame */
+.shop-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-warm);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(44, 26, 18, 0.1);
+}
+
+/* Top Brand Header */
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--espresso-dark), var(--roast-brown));
+  color: #fffaf3;
+  padding: 18px 28px;
+  border-bottom: 4px solid var(--caramel-accent);
+  gap: 16px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cup-emblem {
+  width: 62px;
+  height: 52px;
+  background-color: rgba(255, 250, 243, 0.12);
+  border: 1px solid rgba(255, 250, 243, 0.25);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shop-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  color: #fffaf3;
+}
+
+.shop-tagline {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: #decab6;
+}
+
+.account-pill {
+  text-align: right;
+  font-size: 13px;
+  color: #f3e6d8;
+}
+
+.account-pill strong {
+  color: #ffffff;
+}
+
+.account-pill a {
+  display: inline-block;
+  margin-top: 4px;
+  color: #f5b971;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+/* Workspace Split */
+.workspace {
+  display: flex;
+  min-height: 520px;
+}
+
+/* Left Sidebar Navigation */
+.sidebar {
+  width: 235px;
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-warm);
+  padding: 22px 14px;
+  flex-shrink: 0;
+}
+
+.nav-group-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  padding: 0 12px;
+  margin: 0 0 8px 0;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0 0 20px 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin-bottom: 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background-color: #e4d5c3;
+  color: var(--espresso-dark);
+}
+
+.nav-link.active {
+  background-color: var(--roast-brown);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.bean-icon {
+  width: 20px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  padding: 26px 32px;
+  overflow-x: auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--border-warm);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  color: var(--espresso-dark);
+}
+
+.page-subtitle {
+  margin: -8px 0 18px 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+h2 {
+  margin: 26px 0 12px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  color: var(--roast-brown);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Flask Flash Messages (matches flash(..., "ok") and flash(..., "error")) */
+.flash {
+  padding: 10px 14px;
+  margin: 0 0 18px 0;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #bfa992;
+  background-color: #faf5ee;
+  color: var(--text-dark);
+}
+
+.flash.ok {
+  border-color: #7ab387;
+  background-color: #eef8f0;
+  color: #21542d;
+}
+
+.flash.error {
+  border-color: #c96a5f;
+  background-color: #fdf1ef;
+  color: #8a2318;
+}
+
+/* Result Callout Box (used by Tax & Stock Report) */
+.result-box {
+  padding: 12px 16px;
+  margin: 16px 0;
+  background-color: #faf5ee;
+  border-left: 4px solid var(--caramel-accent);
+  border-top: 1px solid var(--border-warm);
+  border-right: 1px solid var(--border-warm);
+  border-bottom: 1px solid var(--border-warm);
+  border-radius: 0 6px 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--espresso-dark);
+}
+
+/* Forms & Inputs */
+.form-card {
+  background-color: #faf5ee;
+  border: 1px solid var(--border-warm);
+  border-radius: 6px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  max-width: 600px;
+}
+
+.form-card.inline-form {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.form-card.inline-form .form-row {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-row label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--espresso-dark);
+}
+
+.form-row.check-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-row.check-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--caramel-accent);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  padding: 8px 10px;
+  border: 1px solid #bfa992;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  width: 100%;
+}
+
+textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--caramel-accent);
+  box-shadow: 0 0 0 2px rgba(200, 125, 50, 0.22);
+}
+
+/* Buttons */
+button,
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  background-color: var(--caramel-accent);
+  color: #ffffff;
+  border: 1px solid var(--caramel-hover);
+  transition: background-color 0.15s ease;
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--caramel-hover);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--roast-brown);
+  border-color: #bfa992;
+}
+
+.btn-secondary:hover {
+  background-color: #efe6da;
+}
+
+/* Data Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border: 1px solid var(--border-warm);
+}
+
+th {
+  background-color: #ede2d4;
+  color: var(--espresso-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border-warm);
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #ece0d1;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background-color: #faf5ee;
+}
+
+/* Status Badges */
+.badge-sale {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--sale-red);
+  border-radius: 4px;
+}
+
+.badge-deal {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--deal-green);
+  background-color: #eaf5ed;
+  border: 1px solid #b8dec1;
+  border-radius: 4px;
+}
+
+.badge-short {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--sale-red);
+  background-color: #fdf1ef;
+  border: 1px solid #e0a69f;
+  border-radius: 4px;
+}
+
+/* Dashboard Quick Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.dash-card {
+  display: block;
+  padding: 16px;
+  background-color: #faf5ee;
+  border: 1px solid var(--border-warm);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text-dark);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.dash-card:hover {
+  border-color: var(--caramel-accent);
+  transform: translateY(-2px);
+}
+
+.dash-card strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  color: var(--roast-brown);
+  margin-bottom: 4px;
+}
+
+.dash-card span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.auth-footer {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.auth-footer a {
+  color: var(--roast-brown);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .workspace {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-warm);
+  }
+  .shop-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

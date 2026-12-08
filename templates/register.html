@@ -1,13 +1,38 @@
-{% extends "base.html" %}{% block body %}
-<h1>Create an account</h1>
-<form method="post">
-  <label>First name <input name="firstname" maxlength="15" value="{{ form.get('firstname', '') }}" required></label>
-  <label>Last name <input name="lastname" maxlength="20" value="{{ form.get('lastname', '') }}" required></label>
-  <label>Email <input name="email" type="email" maxlength="25" value="{{ form.get('email', '') }}" required></label>
-  <label>Username (max 8) <input name="username" maxlength="8" value="{{ form.get('username', '') }}" required></label>
-  <label>Password (4–8 characters) <input name="password" type="password" minlength="4" maxlength="8" required></label>
-  <label>Confirm password <input name="confirm" type="password" maxlength="8" required></label>
-  <button>Register</button>
+{% extends "base.html" %}
+{% block title %}Create Account — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Create a Shopper Account</h1>
+</div>
+<p class="page-subtitle">Register a new Brewbean's shopper profile.</p>
+
+<form method="post" class="form-card">
+  <div class="form-row">
+    <label for="firstname">First name</label>
+    <input id="firstname" name="firstname" type="text" maxlength="15" value="{{ form.get('firstname', '') }}" required>
+  </div>
+  <div class="form-row">
+    <label for="lastname">Last name</label>
+    <input id="lastname" name="lastname" type="text" maxlength="20" value="{{ form.get('lastname', '') }}" required>
+  </div>
+  <div class="form-row">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" maxlength="25" value="{{ form.get('email', '') }}" required>
+  </div>
+  <div class="form-row">
+    <label for="username">Username (max 8 characters)</label>
+    <input id="username" name="username" type="text" maxlength="8" value="{{ form.get('username', '') }}" required>
+  </div>
+  <div class="form-row">
+    <label for="password">Password (4–8 characters)</label>
+    <input id="password" name="password" type="password" minlength="4" maxlength="8" required>
+  </div>
+  <div class="form-row">
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" name="confirm" type="password" maxlength="8" required>
+  </div>
+  <button type="submit">Register</button>
 </form>
-<p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+
+<p class="auth-footer">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
 {% endblock %}

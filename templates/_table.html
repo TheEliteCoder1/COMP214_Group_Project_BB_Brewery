@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 {% macro table(cols, rows, add_button=false) %}
+=======
+{% macro table(cols, rows) %}
+>>>>>>> b14fc85e9db695e5caeae5dd4d59b0cf3dee9adf
 {% set headers = {
   'idproduct': 'ID',
   'productname': 'Product',
@@ -28,7 +32,10 @@
         {% for c in cols %}
           <th>{{ headers.get(c, c.replace('_', ' ').title()) }}</th>
         {% endfor %}
+<<<<<<< HEAD
         {% if add_button %}<th></th>{% endif %}
+=======
+>>>>>>> b14fc85e9db695e5caeae5dd4d59b0cf3dee9adf
       </tr>
     </thead>
     <tbody>
@@ -52,9 +59,12 @@
               {% endif %}
             </td>
           {% endfor %}
+<<<<<<< HEAD
           {% if add_button %}
             <td><a class="btn" href="{{ url_for('basket_add', product=r[0]) }}">Add to Basket</a></td>
           {% endif %}
+=======
+>>>>>>> b14fc85e9db695e5caeae5dd4d59b0cf3dee9adf
         </tr>
       {% endfor %}
     </tbody>
