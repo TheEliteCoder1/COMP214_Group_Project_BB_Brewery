@@ -22,10 +22,17 @@ def login_required(view):
     return wrapper
 
 
-
-
 def products_dropdown():
     return db.query("SELECT idproduct, productname FROM bb_product ORDER BY productname")[1]
+
+
+def basket_products():
+    """(id, name, current price) - sale price while the product is on sale."""
+    return db.query("""
+        SELECT idproduct, productname,
+               CASE WHEN ck_sale_sf(SYSDATE, idproduct) = 'ON SALE!'
+                    THEN NVL(saleprice, price) ELSE price END AS current_price
+          FROM bb_product ORDER BY productname""")[1]
 
 
 # ---------- login ----------
@@ -46,6 +53,7 @@ def login():
             return redirect(request.args.get("next") or url_for("home"))
         flash("Invalid username or password", "error")
     return render_template("login.html")
+
 
 # ---------- register ----------
 @app.route("/register", methods=["GET", "POST"])
@@ -116,20 +124,15 @@ def add_product():
         except (oracledb.DatabaseError, ValueError) as e:
             flash(db.clean_error(e) if isinstance(e, oracledb.DatabaseError) else "Price must be a number", "error")
         return redirect(url_for("add_product"))
-    cols, rows = db.query(
-        "SELECT idproduct, productname, description, productimage, price, active "
-        "FROM bb_product ORDER BY idproduct")
-    return render_template("add_product.html", cols=cols, rows=rows)
 
-
-@app.route("/product/search")
-@login_required
-def search_product():
-    term = request.args.get("name", "")
-    cols, rows = ([], [])
+    term = request.args.get("name", "").strip()
     if term:
         cols, rows = db.call_proc_cursor("prod_search_sp", [term])
-    return render_template("search_product.html", term=term, cols=cols, rows=rows)
+    else:
+        cols, rows = db.query(
+            "SELECT idproduct, productname, description, productimage, price, active "
+            "FROM bb_product ORDER BY idproduct")
+    return render_template("add_product.html", term=term, cols=cols, rows=rows)
 
 
 # ---------- Task 3: tax ----------
@@ -177,10 +180,15 @@ def basket_add():
             qty = int(f["quantity"])
             if not 1 <= qty <= 99:          # QUANTITY is NUMBER(2)
                 raise ValueError
-            db.call_proc("basket_add_sp", [
-                int(f["idproduct"]), int(bid), float(f["price"]),
-                qty, int(f["size"]), int(f["form"])])
-            flash("Item added to basket", "ok")
+            pid = int(f["idproduct"])
+            # Look the price up here so the browser can't send a wrong one
+            price = {i: p for i, _, p in basket_products()}.get(pid)
+            if price is None:
+                flash("That product has no price or doesn't exist.", "error")
+            else:
+                db.call_proc("basket_add_sp", [
+                    pid, int(bid), price, qty, int(f["size"]), int(f["form"])])
+                flash("Item added to basket", "ok")
         except oracledb.DatabaseError as e:
             flash(db.clean_error(e), "error")
         except ValueError:
@@ -198,7 +206,8 @@ def basket_add():
               JOIN bb_product p ON p.idproduct = bi.idproduct
              WHERE bi.idbasket = :b
              ORDER BY bi.idbasketitem""", b=selected)
-    return render_template("basket_add.html", products=products_dropdown(),
+    return render_template("basket_add.html", products=basket_products(),
+                           chosen=request.args.get("product", type=int),
                            baskets=baskets, selected=selected, cols=cols, rows=rows)
 
 

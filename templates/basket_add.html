@@ -1,23 +1,79 @@
-{% extends "base.html" %}{% from "_table.html" import table %}{% block body %}
-<h1>Add item to basket</h1>
-<form method="post">
-  <label>Product <select name="idproduct">{% for id, name in products %}<option value="{{ id }}">{{ name }}</option>{% endfor %}</select></label>
-  <label>Basket <select name="idbasket">{% for (b,) in baskets %}<option {{ 'selected' if b == selected }}>{{ b }}</option>{% endfor %}</select></label>
-  <label>Price <input name="price" type="number" step="0.01" min="0" required></label>
-  <label>Quantity (1–99) <input name="quantity" type="number" min="1" max="99" required></label>
-  <label>Size <select name="size"><option value="1">1</option><option value="2">2</option></select></label>
-  <label>Form <select name="form"><option value="3">3</option><option value="4">4</option></select></label>
-  <button>Add</button>
+{% extends "base.html" %}
+{% from "_table.html" import table %}
+{% block title %}Shopping Basket — Brewbean's Coffee Shop{% endblock %}
+{% block body %}
+<div class="page-header">
+  <h1>Add Item to Basket</h1>
+</div>
+
+<form method="post" class="form-card">
+  <div class="form-row">
+    <label for="idproduct">Product</label>
+    <select id="idproduct" name="idproduct">
+      {% for id, name, price in products %}
+        <option value="{{ id }}" data-price="{{ '%.2f'|format(price) if price is not none }}"
+                {{ 'selected' if id == chosen }}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="idbasket">Basket</label>
+    <select id="idbasket" name="idbasket">
+      {% for (b,) in baskets %}
+        <option value="{{ b }}" {{ 'selected' if b == selected }}>{{ b }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="price">Price ($)</label>
+    <input id="price" type="text" readonly>
+  </div>
+  <div class="form-row">
+    <label for="quantity">Quantity (1–99)</label>
+    <input id="quantity" name="quantity" type="number" min="1" max="99" required>
+  </div>
+  <div class="form-row">
+    <label for="size">Size</label>
+    <select id="size" name="size">
+      <option value="1">1 (1/2 lb.)</option>
+      <option value="2">2 (1 lb.)</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="form">Form</label>
+    <select id="form" name="form">
+      <option value="3">3 (Ground)</option>
+      <option value="4">4 (Whole Bean)</option>
+    </select>
+  </div>
+  <button type="submit">Add</button>
 </form>
 
-<h2>View a basket</h2>
-<form method="get">
-  <label>Basket <select name="basket">{% for (b,) in baskets %}<option {{ 'selected' if b == selected }}>{{ b }}</option>{% endfor %}</select></label>
-  <button>Show items</button>
+<script>
+  const product = document.getElementById('idproduct');
+  const price = document.getElementById('price');
+  function fillPrice() {
+    price.value = product.selectedOptions[0]?.dataset.price ?? '';
+  }
+  product.addEventListener('change', fillPrice);
+  window.addEventListener('pageshow', fillPrice);
+</script>
+
+<h2>View a Basket</h2>
+<form method="get" class="form-card inline-form">
+  <div class="form-row">
+    <label for="basket">Basket</label>
+    <select id="basket" name="basket">
+      {% for (b,) in baskets %}
+        <option value="{{ b }}" {{ 'selected' if b == selected }}>{{ b }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit">Show items</button>
 </form>
 
 {% if selected is not none %}
-  <h2>Items in basket {{ selected }}</h2>
+  <h2>Items in Basket {{ selected }}</h2>
   {{ table(cols, rows) }}
 {% endif %}
 {% endblock %}
