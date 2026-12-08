@@ -1,11 +1,32 @@
 {% macro table(cols, rows) %}
+{% set headers = {
+  'idproduct': 'ID',
+  'productname': 'Product',
+  'description': 'Description',
+  'productimage': 'Image',
+  'price': 'Price',
+  'active': 'Active',
+  'sale_msg': 'Sale',
+  'current_price': 'Current Price',
+  'idbasketitem': 'Item ID',
+  'quantity': 'Qty',
+  'item_size': 'Size',
+  'item_form': 'Form',
+  'stock': 'In Stock',
+  'status': 'Status',
+  'idshopper': 'Shopper ID',
+  'firstname': 'First Name',
+  'lastname': 'Last Name',
+  'total_purchases': 'Total Purchases'
+} %}
+
 {% if rows %}
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
         {% for c in cols %}
-          <th>{{ c.replace('_', ' ') }}</th>
+          <th>{{ headers.get(c, c.replace('_', ' ').title()) }}</th>
         {% endfor %}
       </tr>
     </thead>

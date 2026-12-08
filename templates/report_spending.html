@@ -8,15 +8,16 @@
 
 <form method="post" class="form-card inline-form">
   <div class="form-row">
-    <label for="idshopper">Shopper ID (blank = all)</label>
-    <input id="idshopper" name="idshopper" type="text" list="ids" placeholder="Leave blank for all shoppers">
+    <label for="idshopper">Shopper ID</label>
+    <input id="idshopper" name="idshopper" type="text" list="ids" placeholder="Enter shopper ID">
     <datalist id="ids">
       {% for (s,) in shoppers %}
         <option value="{{ s }}">
       {% endfor %}
     </datalist>
   </div>
-  <button type="submit">List</button>
+  <button type="submit">Find</button>
+  <button type="submit" name="idshopper" value="" class="btn-secondary" formnovalidate>Show All Shoppers</button>
 </form>
 
 {% if rows %}
