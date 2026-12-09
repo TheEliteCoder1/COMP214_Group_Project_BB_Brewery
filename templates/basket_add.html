@@ -10,14 +10,9 @@
   <div class="form-row">
     <label for="idproduct">Product</label>
     <select id="idproduct" name="idproduct">
-<<<<<<< HEAD
       {% for id, name, price in products %}
         <option value="{{ id }}" data-price="{{ '%.2f'|format(price) if price is not none }}"
                 {{ 'selected' if id == chosen }}>{{ name }}</option>
-=======
-      {% for id, name in products %}
-        <option value="{{ id }}">{{ name }}</option>
->>>>>>> b14fc85e9db695e5caeae5dd4d59b0cf3dee9adf
       {% endfor %}
     </select>
   </div>
@@ -31,11 +26,7 @@
   </div>
   <div class="form-row">
     <label for="price">Price ($)</label>
-<<<<<<< HEAD
     <input id="price" type="text" readonly>
-=======
-    <input id="price" name="price" type="number" step="0.01" min="0" required>
->>>>>>> b14fc85e9db695e5caeae5dd4d59b0cf3dee9adf
   </div>
   <div class="form-row">
     <label for="quantity">Quantity (1–99)</label>
@@ -58,7 +49,6 @@
   <button type="submit">Add</button>
 </form>
 
-<<<<<<< HEAD
 <script>
   const product = document.getElementById('idproduct');
   const price = document.getElementById('price');
@@ -69,8 +59,6 @@
   window.addEventListener('pageshow', fillPrice);
 </script>
 
-=======
->>>>>>> b14fc85e9db695e5caeae5dd4d59b0cf3dee9adf
 <h2>View a Basket</h2>
 <form method="get" class="form-card inline-form">
   <div class="form-row">

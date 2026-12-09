@@ -30,7 +30,6 @@
   <button type="submit">Add</button>
 </form>
 
-<<<<<<< HEAD
 <h2>Search Products</h2>
 <form method="get" action="{{ url_for('add_product') }}" class="form-card inline-form">
   <div class="form-row">
@@ -42,8 +41,5 @@
 </form>
 
 <h2>{{ 'Results for "%s"' % term if term else 'All Products' }}</h2>
-=======
-<h2>All Products</h2>
->>>>>>> b14fc85e9db695e5caeae5dd4d59b0cf3dee9adf
 {{ table(cols, rows) }}
 {% endblock %}
